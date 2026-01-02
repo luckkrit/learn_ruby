@@ -1,0 +1,16 @@
+services:
+  notebook:
+    # We build from the official base to stay up to date
+    build: .
+    container_name: ruby-jupyter
+    user: root
+    ports:
+      - "9999:9999"
+    volumes:
+      - ./notebook:/home/jovyan/work
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - CHOWN_HOME=yes
+      - CHOWN_HOME_OPTS=-R
+      - JUPYTER_TOKEN=ruby
+    command: start-notebook.sh --allow-root --port=9999 --ip='0.0.0.0'
